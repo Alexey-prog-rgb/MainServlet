@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+</head>
+<body>
+  <form id = "PostForm" action="http://localhost:8080/api/posts" method="post" enctype="text/plain">
+		<input name = "id">
+		<input name = "content">
+    <button>Send</button>
+  </form>
+  
+  <script>
+	const form = document.getElementById("PostForm")
+	form.addEventListener('submit', async(event)=>{
+		event.preventDefault();
+		
+	const idInput = form.elements.id;
+	const intId = encodeURIComponent(idInput.value.trim());
+	const baseAction = form.getAttribute('action');
+	const newAction = `${baseAction}/${intId}`
+	
+		
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    const response = await fetch(newAction, {
+      method: form.method || 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log(result);
+	})
+  </script>
+</body>
+</html>
+ 
